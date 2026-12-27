@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Website resmi SDN 2 Cisarua - Sekolah Dasar Negeri 2 Cisarua. Informasi profil, berita, kegiatan, fasilitas, guru, PPDB/SPMB, dan kontak sekolah.">
+  <meta name="theme-color" content="#0b63ce">
+  <title>SDN 2 CISARUA | Website Resmi Sekolah</title>
+  <style>
+    :root{
+      --primary:#0b63ce; --primary2:#064a9e; --accent:#ffc928;
+      --dark:#10233f; --text:#334155; --light:#f4f8ff; --white:#fff;
+      --shadow:0 12px 35px rgba(15,35,70,.10); --radius:18px;
+    }
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.65}
+    a{text-decoration:none;color:inherit}
+    .topbar{background:var(--dark);color:#fff;font-size:14px}
+    .topbar .wrap{display:flex;justify-content:space-between;gap:20px;padding:8px 5%}
+    .wrap{width:min(1180px,90%);margin:auto}
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 2px 18px rgba(0,0,0,.06)}
+    nav{display:flex;align-items:center;justify-content:space-between;min-height:76px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--dark)}
+    .logo{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--primary),#19a0ff);color:#fff;display:grid;place-items:center;font-weight:900;box-shadow:0 8px 18px rgba(11,99,206,.25)}
+    .brand small{display:block;color:#64748b;font-weight:600;font-size:11px}
+    .brand strong{font-size:18px;letter-spacing:.3px}
+    .menu{display:flex;align-items:center;gap:5px;list-style:none;margin:0;padding:0}
+    .menu a{padding:10px 12px;border-radius:10px;font-weight:650;font-size:14px}
+    .menu a:hover{background:#eaf3ff;color:var(--primary)}
+    .cta{background:var(--primary)!important;color:#fff!important}
+    .hamb{display:none;border:0;background:none;font-size:28px}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#071f43 0%,#0b63ce 55%,#18a7e8 100%);color:#fff}
+    .hero:after{content:"";position:absolute;width:430px;height:430px;border-radius:50%;background:rgba(255,255,255,.08);right:-100px;top:-150px}
+    .hero .wrap{min-height:530px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;position:relative;z-index:1}
+    .badge{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);padding:8px 14px;border-radius:999px;font-size:13px}
+    h1{font-size:clamp(38px,6vw,68px);line-height:1.05;margin:18px 0 15px;letter-spacing:-2px}
+    .hero p{font-size:18px;color:#dbeafe;max-width:680px}
+    .buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+    .btn{display:inline-block;padding:13px 20px;border-radius:12px;font-weight:750;border:1px solid rgba(255,255,255,.25)}
+    .btn.yellow{background:var(--accent);color:#15243c;border:0}
+    .btn.ghost{background:rgba(255,255,255,.10);color:#fff}
+    .hero-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:26px;border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.18);backdrop-filter:blur(8px)}
+    .hero-card h3{margin-top:0;font-size:23px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .stat{background:#fff;color:var(--dark);padding:18px;border-radius:16px;text-align:center}
+    .stat b{display:block;font-size:28px;color:var(--primary)}
+    section{padding:78px 0}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 40px}
+    .section-head span{color:var(--primary);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1.5px}
+    .section-head h2{font-size:36px;line-height:1.15;color:var(--dark);margin:10px 0}
+    .section-head p{color:#64748b}
+    .about{background:var(--light)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+    .card{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+    .card h3{color:var(--dark);margin-top:0;font-size:22px}
+    .check{display:flex;gap:12px;margin:14px 0}.check i{color:#0ca678;font-style:normal;font-weight:900}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature{padding:24px;background:#fff;border:1px solid #e7eef8;border-radius:16px;transition:.25s}
+    .feature:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .icon{width:48px;height:48px;border-radius:13px;background:#eaf3ff;display:grid;place-items:center;font-size:23px;margin-bottom:15px}
+    .feature h3{margin:0 0 7px;color:var(--dark)}
+    .news{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .news-card{overflow:hidden;background:#fff;border-radius:18px;box-shadow:var(--shadow)}
+    .news-img{height:170px;background:linear-gradient(135deg,#0b63ce,#67c7ff);display:grid;place-items:center;color:#fff;font-size:45px}
+    .news-body{padding:22px}.news-body small{color:var(--primary);font-weight:700}.news-body h3{color:var(--dark);margin:8px 0}
+    .team{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .person{text-align:center;background:#fff;padding:24px;border-radius:18px;box-shadow:var(--shadow)}
+    .avatar{width:90px;height:90px;margin:auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#dbeafe,#93c5fd);font-size:35px}
+    .person h3{margin:13px 0 3px;color:var(--dark);font-size:17px}.person p{margin:0;color:#64748b;font-size:14px}
+    .contact{background:var(--dark);color:#fff}
+    .contact .section-head h2{color:#fff}.contact .section-head p{color:#cbd5e1}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .contact-card{background:#173354;border:1px solid #29476a;padding:25px;border-radius:18px}
+    .contact-row{display:flex;gap:14px;margin:17px 0}.contact-row b{display:block}.contact-row span{color:#cbd5e1}
+    footer{background:#08172d;color:#a9bdd6;padding:25px 0}
+    footer .wrap{display:flex;justify-content:space-between;gap:20px}
+    .backtop{position:fixed;right:20px;bottom:20px;background:var(--primary);color:#fff;width:45px;height:45px;border-radius:50%;display:grid;place-items:center;box-shadow:var(--shadow)}
+    @media(max-width:900px){
+      .menu{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:15px 5%;box-shadow:0 12px 25px rgba(0,0,0,.1);flex-direction:column;align-items:stretch}
+      .menu.show{display:flex}.hamb{display:block}.hero .wrap,.grid2,.contact-grid{grid-template-columns:1fr}.hero .wrap{padding-top:55px;padding-bottom:55px}
+      .features,.news{grid-template-columns:1fr 1fr}.team{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:560px){
+      .topbar .wrap{display:block;text-align:center}.topbar .wrap div:last-child{display:none}
+      .brand strong{font-size:15px}.brand small{font-size:9px}.logo{width:44px;height:44px}
+      section{padding:58px 0}.features,.news,.team,.stats{grid-template-columns:1fr}
+      .section-head h2{font-size:30px} h1{font-size:43px}.hero-card{margin-top:10px}
+      footer .wrap{display:block;text-align:center}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><div>📍 Kp. Cipancer, Desa Cisarua, Kecamatan Samarang, Kabupaten Garut</div><div>📧 sdn2cisarua@sekolah.id</div></div></div>
+
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#beranda">
+          <div class="logo">SD</div>
+          <div><small>SEKOLAH DASAR NEGERI</small><strong>SDN 2 CISARUA</strong></div>
+        </a>
+        <button class="hamb" onclick="toggleMenu()" aria-label="Buka menu">☰</button>
+        <ul class="menu" id="menu">
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#profil">Profil</a></li>
+          <li><a href="#program">Program</a></li>
+          <li><a href="#berita">Berita</a></li>
+          <li><a href="#guru">Guru</a></li>
+          <li><a href="#fasilitas">Fasilitas</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+          <li><a class="cta" href="#spmb">SPMB Online</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="wrap">
+        <div>
+          <span class="badge">🌟 Website Resmi SDN 2 Cisarua</span>
+          <h1>Mendidik dengan Hati, Membangun Masa Depan.</h1>
+          <p>Selamat datang di website SDN 2 Cisarua. Media informasi sekolah yang modern, informatif, dan mudah diakses oleh siswa, orang tua, guru, serta masyarakat.</p>
+          <div class="buttons">
+            <a class="btn yellow" href="#profil">Jelajahi Sekolah</a>
+            <a class="btn ghost" href="#kontak">Hubungi Kami</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>SDN 2 CISARUA</h3>
+          <p>Mewujudkan peserta didik yang berkarakter, berprestasi, mandiri, dan siap menghadapi masa depan.</p>
+          <div class="stats">
+            <div class="stat"><b>28+</b><small>Kuota SPMB</small></div>
+            <div class="stat"><b>100%</b><small>Semangat Belajar</small></div>
+            <div class="stat"><b>⭐</b><small>Sekolah Ramah Anak</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profil" class="about">
+      <div class="wrap">
+        <div class="section-head"><span>Profil Sekolah</span><h2>Kenal Lebih Dekat dengan SDN 2 Cisarua</h2><p>Ruang informasi sekolah yang dirancang untuk memberikan pelayanan informasi pendidikan secara cepat dan transparan.</p></div>
+        <div class="grid2">
+          <div class="card">
+            <h3>🎯 Visi</h3>
+            <p>Terwujudnya peserta didik yang beriman, berkarakter, berprestasi, mandiri, dan peduli terhadap lingkungan.</p>
+            <h3>🚀 Misi</h3>
+            <div class="check"><i>✓</i><span>Menyelenggarakan pembelajaran yang aktif, kreatif, dan menyenangkan.</span></div>
+            <div class="check"><i>✓</i><span>Mengembangkan karakter, disiplin, tanggung jawab, dan gotong royong.</span></div>
+            <div class="check"><i>✓</i><span>Mendorong prestasi akademik dan nonakademik sesuai potensi siswa.</span></div>
+            <div class="check"><i>✓</i><span>Membangun lingkungan sekolah yang aman, sehat, bersih, dan nyaman.</span></div>
+          </div>
+          <div class="card">
+            <h3>🏫 Identitas Sekolah</h3>
+            <p><b>Nama:</b> SD Negeri 2 Cisarua</p>
+            <p><b>Alamat:</b> Kp. Cipancer, Desa Cisarua, Kecamatan Samarang, Kabupaten Garut</p>
+            <p><b>Status:</b> Sekolah Dasar Negeri</p>
+            <p><b>Kepala Sekolah:</b> Neng Amelia Anggraeni</p>
+            <p><b>Website:</b> SDN 2 Cisarua</p>
+            <p style="margin-bottom:0"><b>Tagline:</b> Mendidik dengan Hati, Membangun Masa Depan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="program">
+      <div class="wrap">
+        <div class="section-head"><span>Program Unggulan</span><h2>Belajar, Berkarya, dan Berprestasi</h2><p>Program sekolah yang mendukung perkembangan akademik, karakter, kreativitas, dan keterampilan siswa.</p></div>
+        <div class="features">
+          <div class="feature"><div class="icon">📚</div><h3>Pembelajaran Berkualitas</h3><p>Pembelajaran aktif dan menyenangkan dengan pendekatan yang berpusat pada siswa.</p></div>
+          <div class="feature"><div class="icon">🏆</div><h3>Pengembangan Prestasi</h3><p>Mendorong siswa mengikuti berbagai kegiatan dan kompetisi akademik maupun nonakademik.</p></div>
+          <div class="feature"><div class="icon">🌱</div><h3>Penguatan Karakter</h3><p>Membangun sikap disiplin, tanggung jawab, gotong royong, dan kepedulian lingkungan.</p></div>
+          <div class="feature"><div class="icon">💻</div><h3>Literasi Digital</h3><p>Mengenalkan teknologi secara positif sebagai bagian dari proses pembelajaran.</p></div>
+          <div class="feature"><div class="icon">⚽</div><h3>Ekstrakurikuler</h3><p>Wadah untuk mengembangkan bakat, minat, kreativitas, olahraga, dan keterampilan siswa.</p></div>
+          <div class="feature"><div class="icon">🤝</div><h3>Kolaborasi Orang Tua</h3><p>Membangun komunikasi dan kerja sama antara sekolah, keluarga, dan masyarakat.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="berita" class="about">
+      <div class="wrap">
+        <div class="section-head"><span>Informasi Sekolah</span><h2>Berita & Kegiatan</h2><p>Bagian ini dapat diisi dengan berita terbaru, pengumuman, dokumentasi kegiatan, dan agenda sekolah.</p></div>
+        <div class="news">
+          <article class="news-card"><div class="news-img">📢</div><div class="news-body"><small>PENGUMUMAN</small><h3>Informasi SPMB Online</h3><p>Informasi penerimaan murid baru dan kuota sekolah akan diumumkan melalui website resmi.</p><a href="#spmb" style="color:#0b63ce;font-weight:700">Lihat informasi →</a></div></article>
+          <article class="news-card"><div class="news-img">🎓</div><div class="news-body"><small>KEGIATAN</small><h3>Kegiatan Pembelajaran</h3><p>Dokumentasi kegiatan belajar dan aktivitas siswa dapat ditampilkan pada halaman berita sekolah.</p><a href="#kontak" style="color:#0b63ce;font-weight:700">Informasi lebih lanjut →</a></div></article>
+          <article class="news-card"><div class="news-img">🏅</div><div class="news-body"><small>PRESTASI</small><h3>Prestasi Siswa</h3><p>Tempat untuk menampilkan prestasi dan pencapaian siswa SDN 2 Cisarua.</p><a href="#guru" style="color:#0b63ce;font-weight:700">Kenal tim sekolah →</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="guru">
+      <div class="wrap">
+        <div class="section-head"><span>Tim Sekolah</span><h2>Guru & Tenaga Pendidik</h2><p>Tim sekolah yang mendampingi dan memberikan pelayanan pendidikan terbaik bagi peserta didik.</p></div>
+        <div class="team">
+          <div class="person"><div class="avatar">👩‍🏫</div><h3>Neng Amelia Anggraeni</h3><p>Kepala Sekolah</p></div>
+          <div class="person"><div class="avatar">👩‍🏫</div><h3>Sinta Ropik, S.Pd.I.</h3><p>Guru PAI</p></div>
+          <div class="person"><div class="avatar">👨‍🏫</div><h3>Guru Kelas</h3><p>Wali Kelas & Pembelajaran</p></div>
+          <div class="person"><div class="avatar">👩‍💼</div><h3>Tenaga Kependidikan</h3><p>Administrasi Sekolah</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fasilitas" class="about">
+      <div class="wrap">
+        <div class="section-head"><span>Fasilitas</span><h2>Lingkungan Belajar yang Nyaman</h2></div>
+        <div class="features">
+          <div class="feature"><div class="icon">🏫</div><h3>Ruang Kelas</h3><p>Ruang belajar yang mendukung kegiatan pembelajaran siswa.</p></div>
+          <div class="feature"><div class="icon">📖</div><h3>Perpustakaan</h3><p>Sarana untuk menumbuhkan budaya membaca dan literasi siswa.</p></div>
+          <div class="feature"><div class="icon">⚽</div><h3>Area Olahraga</h3><p>Ruang aktivitas fisik dan pengembangan bakat olahraga.</p></div>
+          <div class="feature"><div class="icon">🖥️</div><h3>Teknologi</h3><p>Pemanfaatan perangkat digital untuk mendukung pembelajaran.</p></div>
+          <div class="feature"><div class="icon">🌳</div><h3>Lingkungan Sekolah</h3><p>Lingkungan yang bersih, aman, sehat, dan nyaman.</p></div>
+          <div class="feature"><div class="icon">🕌</div><h3>Sarana Ibadah</h3><p>Mendukung pembiasaan dan penguatan karakter religius siswa.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="spmb">
+      <div class="wrap">
+        <div class="card" style="background:linear-gradient(120deg,#0b63ce,#18a7e8);color:#fff;padding:42px">
+          <div class="grid2" style="align-items:center">
+            <div><span class="badge">PENERIMAAN MURID BARU</span><h2 style="font-size:38px;margin:12px 0">SPMB Online SDN 2 Cisarua</h2><p style="color:#e0f2fe">Daftarkan putra-putri Anda melalui layanan SPMB Online. <b>Kuota terbatas hanya 28 siswa.</b></p></div>
+            <div style="text-align:center"><a class="btn yellow" href="https://spmbdisdikgarut.id/" target="_blank" rel="noopener">Buka SPMB Online ↗</a><p style="font-size:13px;color:#dbeafe;margin-bottom:0">Tautan menuju portal SPMB</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" class="contact">
+      <div class="wrap">
+        <div class="section-head"><span>Hubungi Kami</span><h2>Kontak SDN 2 Cisarua</h2><p>Silakan hubungi sekolah untuk informasi pendidikan, administrasi, dan layanan lainnya.</p></div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-row"><div>📍</div><div><b>Alamat</b><span>Kp. Cipancer, Desa Cisarua, Kecamatan Samarang, Kabupaten Garut</span></div></div>
+            <div class="contact-row"><div>📧</div><div><b>Email</b><span>sdn2cisarua@sekolah.id</span></div></div>
+            <div class="contact-row"><div>🌐</div><div><b>Portal SPMB</b><span>spmbdisdikgarut.id</span></div></div>
+          </div>
+          <div class="contact-card">
+            <h3 style="margin-top:0">Pesan untuk Pengunjung</h3>
+            <p style="color:#cbd5e1">Terima kasih telah berkunjung ke website SDN 2 Cisarua. Website ini dapat dikembangkan dengan galeri foto, agenda sekolah, formulir kontak, PPDB/SPMB, download dokumen, dan berita terbaru.</p>
+            <a class="btn yellow" href="#beranda">Kembali ke atas ↑</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><div>© <span id="year"></span> SDN 2 Cisarua. Semua Hak Dilindungi.</div><div>Website Resmi Sekolah</div></div></footer>
+  <a class="backtop" href="#beranda" aria-label="Kembali ke atas">↑</a>
+  <script>
+    function toggleMenu(){document.getElementById('menu').classList.toggle('show')}
+    document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('show')));
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
